@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Segmentation — ML-Powered Customer Grouping</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="app-header">
+        <div class="header-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="3" />
+              <circle cx="17" cy="9" r="2.5" />
+              <circle cx="12" cy="17" r="3.5" />
+              <line x1="10.4" y1="9.8" x2="10.8" y2="13.7" />
+              <line x1="15.1" y1="10.7" x2="13.7" y2="13.9" />
+            </svg>
+          </div>
+          <div>
+            <h1>Customer Segmentation</h1>
+            <p class="subtitle">ML-Powered Customer Grouping</p>
+          </div>
+        </div>
+
+        <div id="service-status" class="status-pill status-checking" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="service-status-text">Checking service...</span>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-header">
+            <h2 id="form-heading">Customer Features</h2>
+            <p>Enter the 7 numeric features used by the trained scaler and K-Means model.</p>
+          </div>
+
+          <form id="prediction-form" novalidate>
+            <div id="form-fields" class="fields-grid"></div>
+
+            <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" id="predict-btn" class="btn btn-primary">
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+                <span id="predict-btn-label">Predict Customer Segment</span>
+              </button>
+              <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-heading">
+          <div class="panel-header">
+            <h2 id="result-heading">Prediction Result</h2>
+            <p>Assigned cluster returned directly by the saved K-Means model.</p>
+          </div>
+
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <circle cx="9" cy="14" r="1.5" />
+                <circle cx="14" cy="9" r="1.5" />
+                <circle cx="18" cy="13" r="1.5" />
+                <circle cx="13" cy="16" r="1.5" />
+              </svg>
+            </div>
+            <h3>No prediction yet</h3>
+            <p>Complete the customer feature inputs and submit the form to assign a cluster.</p>
+          </div>
+
+          <div id="result-loading" class="loading-state hidden" aria-live="polite">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Standardizing inputs and predicting cluster...</p>
+          </div>
+
+          <div id="result-content" class="hidden" aria-live="polite">
+            <div class="result-card">
+              <span class="result-eyebrow">Predicted Segment</span>
+              <div id="result-cluster-label" class="result-cluster">—</div>
+              <p id="result-cluster-meta" class="result-meta"></p>
+              <p id="result-explanation" class="result-explanation"></p>
+            </div>
+
+            <div class="inputs-summary">
+              <h3>Submitted Inputs</h3>
+              <dl id="result-inputs-list" class="summary-list"></dl>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          Predictions use the pre-trained <code>StandardScaler</code> and <code>KMeans</code> artifacts
+          without retraining. Neutral labels (Cluster 0–4) are shown because no cluster business names
+          are defined in <code>Analysis_Model.ipynb</code>.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
